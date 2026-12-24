@@ -5,6 +5,7 @@ import helmet from "helmet"
 import morgan from "morgan"
 import mongoose from "mongoose"
 import { connectDB } from "./config/db.js"
+import { requireAuth } from "./middleware/auth.js"
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js"
 
 const app = express()
@@ -29,6 +30,17 @@ app.get("/api/health", (req, res) => {
         status: "ok",
         database: isDbConnected ? "connected" : "disconnected",
         timestamp: new Date().toISOString(),
+    })
+})
+
+app.get("/api/auth/me", requireAuth, (req, res) => {
+    res.status(200).json({
+        success: true,
+        user: {
+            id: req.user.id,
+            email: req.user.email,
+            role: req.user.app_metadata?.role || "authenticated",
+        },
     })
 })
 
