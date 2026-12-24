@@ -4,8 +4,10 @@ import cors from "cors"
 import helmet from "helmet"
 import morgan from "morgan"
 import mongoose from "mongoose"
-import productRoutes from "./routes/product.routes.js";
-import customerRoutes from "./routes/customer.routes.js";
+import productRoutes from "./routes/product.routes.js"
+import customerRoutes from "./routes/customer.routes.js"
+import orderRoutes from "./routes/order.routes.js"
+import dashboardRoutes from "./routes/dashboard.routes.js"
 import { connectDB } from "./config/db.js"
 import { requireAuth } from "./middleware/auth.js"
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js"
@@ -48,6 +50,8 @@ app.get("/api/auth/me", requireAuth, (req, res) => {
 
 app.use("/api/products", productRoutes);
 app.use("/api/customers", customerRoutes);
+app.use("/api/orders", orderRoutes);
+app.use("/api/dashboard", dashboardRoutes);
 
 // 3. Future API routes will be mounted right here 
 // 4. Error handling middleware 
