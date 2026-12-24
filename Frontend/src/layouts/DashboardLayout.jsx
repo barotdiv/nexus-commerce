@@ -1,6 +1,7 @@
-import { Outlet, useLocation } from "react-router-dom";
+import { Outlet, useLocation, useNavigate } from "react-router-dom";
 import Sidebar from "../components/Sidebar";
 import Topbar from "../components/Topbar";
+import { useAuth } from "../context/AuthContext";
 
 const pageMeta = {
     "/dashboard": {
@@ -30,6 +31,15 @@ const pageMeta = {
 };
 
 export default function DashboardLayout() {
+    const { user, signOut } = useAuth()
+    const navigate = useNavigate()
+
+    const displayName = user?.user_metadata?.full_name || user?.email?.split("@")[0] || "Admin"
+    async function handleLogout() {
+        await signOut()
+        navigate("/login", { replace: true })
+    }
+
     const { pathname } = useLocation();
     const meta = pageMeta[pathname] || pageMeta["/dashboard"];
 
@@ -43,7 +53,7 @@ export default function DashboardLayout() {
             <Sidebar onLogout={handleLogout} />
 
             <main className="main">
-                <Topbar title={meta.title} subtitle={meta.subtitle} />
+                <Topbar title={meta.title} subtitle={meta.subtitle} userName={displayName} />
                 <Outlet />
             </main>
         </div>
