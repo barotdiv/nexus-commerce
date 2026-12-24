@@ -54,7 +54,7 @@ async function seedDatabase() {
     const statuses = ["delivered", "delivered", "shipped", "paid", "pending", "refunded"]
     const methods = ["card", "upi", "bank_transfer", "cod"]
 
-    const orderToInsert = []
+    const ordersToInsert = []
     let counter = 1001
 
     for (let month = 0; month <= currentMonth; month++) {
@@ -83,15 +83,15 @@ async function seedDatabase() {
             )
             const createdAt = buildDateInMonth(year, month, j === 0 ? 6 : 19)
 
-            orderToInsert.push({
+            ordersToInsert.push({
                 orderNumber: `ORD-${year}-${counter++}`,
                 customer: customer._id,
                 items,
                 totalAmount,
                 status: statuses[(month + j) % statuses.length],
-                paymentMethod: methods[(moth + j) % methods.length],
+                paymentMethod: methods[(month + j) % methods.length],
                 createdAt,
-                updateAt: createdAt,
+                updatedAt: createdAt,
             })
         }
     }

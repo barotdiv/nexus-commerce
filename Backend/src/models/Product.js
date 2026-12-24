@@ -37,7 +37,7 @@ const productSchema = new mongoose.Schema(
         },
         status: {
             type: String,
-            enmu: ["active", "draft", "out_of_stock"],
+            enum: ["active", "draft", "out_of_stock"],
             default: "active",
             index: true,
         },
@@ -48,7 +48,7 @@ const productSchema = new mongoose.Schema(
 )
 
 productSchema.pre("save", function () {
-    if (!this.status === "draft") return
+    if (this.status === "draft") return
     if (this.stock === 0) {
         this.status = "out_of_stock"
     } else if (this.status === "out_of_stock" && this.stock > 0) {

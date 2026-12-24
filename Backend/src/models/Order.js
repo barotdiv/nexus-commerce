@@ -29,11 +29,11 @@ const orderSchema = new mongoose.Schema(
         orderNumber: {
             type: String,
             required: true,
-            uniuq: true,
+            unique: true,
             trim: true,
         },
         customer: {
-            type: mongoose.Schema.ObjectId.ObjectId,
+            type: mongoose.Schema.Types.ObjectId,
             ref: "Customer",
             required: true,
             index: true,
@@ -42,7 +42,7 @@ const orderSchema = new mongoose.Schema(
             type: [orderItemSchema],
             validate: {
                 validator: (arr) => arr.length > 0,
-                message: "Order must contain at least one itme",
+                message: "Order must contain at least one item",
             },
         },
         totalAmount: {

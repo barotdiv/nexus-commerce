@@ -4,12 +4,12 @@ const customerSchema = new mongoose.Schema(
     {
         name: {
             type: String,
-            reqired: [true, "Cusotmer name is required"],
+            required: [true, "Customer name is required"],
             trim: true,
         },
         email: {
             type: String,
-            required: [true, "EMail is required"],
+            required: [true, "Email is required"],
             unique: true,
             trim: true,
             lowercase: true
