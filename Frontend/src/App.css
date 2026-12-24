@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
-
 * {
   margin: 0;
   padding: 0;
@@ -258,4 +256,43 @@ nav a.active {
     gap: 15px;
     flex-wrap: wrap;
   }
+}
+
+/* Icon alignment for nav links (now using lucide-react) */
+nav a,
+.sidebar-bottom a,
+.sidebar-bottom button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 13px;
+  border-radius: 10px;
+  color: #b7bfd2;
+  text-decoration: none;
+  cursor: pointer;
+  font-size: 14px;
+  background: transparent;
+  border: 1px solid transparent;
+  font-family: inherit;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
+}
+
+nav a:hover,
+.sidebar-bottom a:hover,
+.sidebar-bottom button:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.negative {
+  color: #ff7a8a;
+  font-size: 12px;
+}
+
+.placeholder-card {
+  padding: 32px;
+}
+
+.placeholder-card h3 {
+  margin-bottom: 10px;
 }
