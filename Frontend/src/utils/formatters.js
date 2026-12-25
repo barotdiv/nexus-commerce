@@ -1,9 +1,9 @@
 export function formatCurrency(value = 0) {
-    return new Intl.NumberForamt("en-US", {
+    return new Intl.NumberFormat("en-US", {
         style: "currency",
         currency: "USD",
-        maxiumFractionDigits: 2,
-    }).foramt(Number(value) || 0)
+        maximumFractionDigits: 2,
+    }).format(Number(value) || 0)
 }
 
 export function formatDate(value) {
@@ -15,7 +15,7 @@ export function formatDate(value) {
     })
 }
 
-export function formatCurrency(value = 0) {
+export function formatChange(value = 0) {
     const num = Number(value) || 0
     const sign = num > 0 ? "+" : ""
     return `${sign}${num}% this month`
