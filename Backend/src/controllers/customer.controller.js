@@ -39,7 +39,7 @@ export async function getCustomers(req, res, next) {
     }
 }
 
-export async function getCustomersById(req, res, next) {
+export async function getCustomerById(req, res, next) {
     try {
         const { id } = req.params
         if (!mongoose.isValidObjectId(id)) {
