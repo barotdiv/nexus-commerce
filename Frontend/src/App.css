@@ -746,3 +746,89 @@ nav a:hover,
   opacity: 0.6;
   cursor: not-allowed;
 }
+
+/* Analytics */
+.analytics-stack {
+  display: grid;
+  gap: 20px;
+}
+
+.analytics-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 20px;
+}
+
+.donut-layout {
+  margin-top: 16px;
+  display: grid;
+  gap: 16px;
+}
+
+.pie-legend {
+  display: grid;
+  gap: 10px;
+}
+
+.legend-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+
+.legend-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+}
+
+.status-breakdown-list {
+  margin-top: 10px;
+}
+
+.rank-pill {
+  min-width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(155, 140, 255, 0.25);
+  border: 1px solid rgba(155, 140, 255, 0.35);
+}
+
+/* Settings & avatars */
+.avatar-img {
+  object-fit: cover;
+}
+
+.avatar-lg {
+  width: 64px;
+  height: 64px;
+  font-size: 24px;
+}
+
+.success-banner {
+  padding: 11px 14px;
+  margin-bottom: 16px;
+  border-radius: 10px;
+  font-size: 13px;
+  color: #68dfaa;
+  background: rgba(86, 217, 160, 0.14);
+  border: 1px solid rgba(86, 217, 160, 0.35);
+}
+
+@media (max-width: 900px) {
+  .analytics-grid {
+    grid-template-columns: 1fr;
+  }
+}

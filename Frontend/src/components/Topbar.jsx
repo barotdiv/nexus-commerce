@@ -1,7 +1,7 @@
 import { motion } from "motion/react";
 import { Bell } from "lucide-react";
 
-export default function Topbar({ title, subtitle, userName = "Admin" }) {
+export default function Topbar({ title, subtitle, userName = "Admin", avatarUrl = "" }) {
     const initial = userName.charAt(0).toUpperCase();
 
     return (
@@ -17,7 +17,11 @@ export default function Topbar({ title, subtitle, userName = "Admin" }) {
 
             <div className="profile">
                 <Bell size={18} />
-                <div className="avatar">{initial}</div>
+                {avatarUrl ? (
+                    <img src={avatarUrl} alt={userName} className="avatar avatar-img" />
+                ) : (
+                    <div className="avatar">{initial}</div>
+                )}
                 <span>{userName}</span>
             </div>
         </motion.header>

@@ -35,6 +35,7 @@ export default function DashboardLayout() {
     const navigate = useNavigate()
 
     const displayName = user?.user_metadata?.full_name || user?.email?.split("@")[0] || "Admin"
+    const avatarUrl = user?.user_metadata?.avatar_url || "";
     async function handleLogout() {
         await signOut()
         navigate("/login", { replace: true })
@@ -43,17 +44,12 @@ export default function DashboardLayout() {
     const { pathname } = useLocation();
     const meta = pageMeta[pathname] || pageMeta["/dashboard"];
 
-    function handleLogout() {
-        // Wired to Supabase Auth in Phase 7
-        console.log("Logout clicked");
-    }
-
     return (
         <div className="dashboard">
             <Sidebar onLogout={handleLogout} />
 
             <main className="main">
-                <Topbar title={meta.title} subtitle={meta.subtitle} userName={displayName} />
+                <Topbar title={meta.title} subtitle={meta.subtitle} userName={displayName} avatarUrl={avatarUrl} />
                 <Outlet />
             </main>
         </div>
