@@ -40,7 +40,7 @@ export async function getProducts(req, res, next) {
         const skip = (page - 1) * limit
 
         const [products, total] = await Promise.all([
-            (await Product.find(filter)).sort({ createdAt: -1 }).skpi(skip).limit(limit),
+            Product.find(filter).sort({ createdAt: -1 }).skip(skip).limit(limit),
             Product.countDocuments(filter),
         ])
         return res.status(200).json({
