@@ -701,3 +701,48 @@ nav a:hover,
 .upload-label {
   cursor: pointer;
 }
+
+.detail-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.detail-stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.mini-stat {
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  display: grid;
+  gap: 6px;
+}
+
+.mini-stat strong {
+  font-size: 20px;
+}
+
+.order-item-row {
+  display: grid;
+  grid-template-columns: 1fr 84px auto;
+  gap: 8px;
+  align-items: center;
+}
+
+.qty-input {
+  width: 84px;
+}
+
+.status-select {
+  padding: 6px 10px;
+  font-size: 12px;
+}
+
+.status-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
