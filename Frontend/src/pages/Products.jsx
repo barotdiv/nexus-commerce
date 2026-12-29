@@ -5,6 +5,7 @@ import { removeImage, uploadImage, validateImageFile } from "../api/storage";
 import { formatCurrency } from "../utils/formatters";
 import Modal from "../components/Modal";
 import Pagination from "../components/Pagination";
+import ProductThumb from "../components/ProductThumb";
 import StatusBadge from "../components/StatusBadge";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
 
@@ -305,17 +306,11 @@ export default function Products() {
                   <tr key={product._id}>
                     <td>
                       <div className="product-cell">
-                        {product.imageUrl ? (
-                          <img
-                            src={product.imageUrl}
-                            alt={product.name}
-                            className="thumb"
-                          />
-                        ) : (
-                          <div className="thumb">
-                            <Package size={18} />
-                          </div>
-                        )}
+                        <ProductThumb
+                          imageUrl={product.imageUrl}
+                          name={product.name}
+                          category={product.category}
+                        />
                         <div>
                           <strong>{product.name}</strong>
                           <p className="muted">{product.sku}</p>
