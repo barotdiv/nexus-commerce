@@ -18,16 +18,22 @@ const CATEGORIES = [
   "Wearables",
 ];
 
+const CATEGORY_OPTIONS = CATEGORIES.map((cat) => ({ value: cat, label: cat }));
+
 const CATEGORY_FILTER_OPTIONS = [
   { value: "all", label: "All Categories" },
-  ...CATEGORIES.map((cat) => ({ value: cat, label: cat })),
+  ...CATEGORY_OPTIONS,
+];
+
+const PRODUCT_STATUS_OPTIONS = [
+  { value: "active", label: "Active" },
+  { value: "draft", label: "Draft" },
+  { value: "out_of_stock", label: "Out of Stock" },
 ];
 
 const PRODUCT_STATUS_FILTER_OPTIONS = [
   { value: "all", label: "All Statuses" },
-  { value: "active", label: "Active" },
-  { value: "draft", label: "Draft" },
-  { value: "out_of_stock", label: "Out of Stock" },
+  ...PRODUCT_STATUS_OPTIONS,
 ];
 
 const EMPTY_FORM = {
@@ -418,15 +424,11 @@ export default function Products() {
 
             <label className="field">
               <span>Category</span>
-              <select
-                className="control-select"
+              <GlassSelect
                 value={form.category}
-                onChange={(e) => setForm({ ...form, category: e.target.value })}
-              >
-                {CATEGORIES.map((cat) => (
-                  <option key={cat} value={cat}>{cat}</option>
-                ))}
-              </select>
+                options={CATEGORY_OPTIONS}
+                onChange={(val) => setForm({ ...form, category: val })}
+              />
             </label>
           </div>
 
@@ -460,15 +462,11 @@ export default function Products() {
 
           <label className="field">
             <span>Status</span>
-            <select
-              className="control-select"
+            <GlassSelect
               value={form.status}
-              onChange={(e) => setForm({ ...form, status: e.target.value })}
-            >
-              <option value="active">Active</option>
-              <option value="draft">Draft</option>
-              <option value="out_of_stock">Out of Stock</option>
-            </select>
+              options={PRODUCT_STATUS_OPTIONS}
+              onChange={(val) => setForm({ ...form, status: val })}
+            />
           </label>
 
           <div className="modal-actions">
