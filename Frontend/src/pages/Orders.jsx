@@ -4,10 +4,21 @@ import { api } from "../api/client";
 import { formatCurrency, formatDate } from "../utils/formatters";
 import Modal from "../components/Modal";
 import Pagination from "../components/Pagination";
+import GlassSelect from "../components/GlassSelect";
 import StatusBadge from "../components/StatusBadge";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
 
 const ORDER_STATUSES = ["pending", "paid", "shipped", "delivered", "refunded"];
+
+const ORDER_STATUS_OPTIONS = ORDER_STATUSES.map((status) => ({
+  value: status,
+  label: status.charAt(0).toUpperCase() + status.slice(1),
+}));
+
+const ORDER_STATUS_FILTER_OPTIONS = [
+  { value: "all", label: "All Statuses" },
+  ...ORDER_STATUS_OPTIONS,
+];
 
 const PAYMENT_LABELS = {
   card: "Card",
@@ -204,21 +215,14 @@ export default function Orders() {
             }}
           />
 
-          <select
-            className="control-select"
+          <GlassSelect
             value={statusFilter}
-            onChange={(e) => {
-              setStatusFilter(e.target.value);
+            options={ORDER_STATUS_FILTER_OPTIONS}
+            onChange={(val) => {
+              setStatusFilter(val);
               setPage(1);
             }}
-          >
-            <option value="all">All Statuses</option>
-            {ORDER_STATUSES.map((status) => (
-              <option key={status} value={status}>
-                {status.charAt(0).toUpperCase() + status.slice(1)}
-              </option>
-            ))}
-          </select>
+          />
         </div>
 
         <button type="button" className="btn-primary" onClick={openCreateModal}>
@@ -270,18 +274,13 @@ export default function Orders() {
                     <td className="amount">{formatCurrency(order.totalAmount)}</td>
                     <td>{PAYMENT_LABELS[order.paymentMethod] || order.paymentMethod}</td>
                     <td>
-                      <select
-                        className="control-select status-select"
+                      <GlassSelect
+                        compact
                         value={order.status}
                         disabled={order.status === "refunded"}
-                        onChange={(e) => handleStatusChange(order._id, e.target.value)}
-                      >
-                        {ORDER_STATUSES.map((st) => (
-                          <option key={st} value={st}>
-                            {st.charAt(0).toUpperCase() + st.slice(1)}
-                          </option>
-                        ))}
-                      </select>
+                        options={ORDER_STATUS_OPTIONS}
+                        onChange={(nextStatus) => handleStatusChange(order._id, nextStatus)}
+                      />
                     </td>
                     <td>{formatDate(order.createdAt)}</td>
                     <td>

@@ -17,6 +17,7 @@ body {
   font-family: 'Inter', sans-serif;
   background: #090d1c;
   color: #ffffff;
+  color-scheme: dark;
   text-align: left;
   -webkit-font-smoothing: antialiased;
 }

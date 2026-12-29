@@ -6,6 +6,7 @@ import { formatCurrency } from "../utils/formatters";
 import Modal from "../components/Modal";
 import Pagination from "../components/Pagination";
 import ProductThumb from "../components/ProductThumb";
+import GlassSelect from "../components/GlassSelect";
 import StatusBadge from "../components/StatusBadge";
 import { EmptyState, ErrorState, LoadingState } from "../components/StateViews";
 
@@ -15,6 +16,18 @@ const CATEGORIES = [
   "Accessories",
   "Lifestyle",
   "Wearables",
+];
+
+const CATEGORY_FILTER_OPTIONS = [
+  { value: "all", label: "All Categories" },
+  ...CATEGORIES.map((cat) => ({ value: cat, label: cat })),
+];
+
+const PRODUCT_STATUS_FILTER_OPTIONS = [
+  { value: "all", label: "All Statuses" },
+  { value: "active", label: "Active" },
+  { value: "draft", label: "Draft" },
+  { value: "out_of_stock", label: "Out of Stock" },
 ];
 
 const EMPTY_FORM = {
@@ -238,33 +251,23 @@ export default function Products() {
             }}
           />
 
-          <select
-            className="control-select"
+          <GlassSelect
             value={category}
-            onChange={(e) => {
-              setCategory(e.target.value);
+            options={CATEGORY_FILTER_OPTIONS}
+            onChange={(val) => {
+              setCategory(val);
               setPage(1);
             }}
-          >
-            <option value="all">All Categories</option>
-            {CATEGORIES.map((cat) => (
-              <option key={cat} value={cat}>{cat}</option>
-            ))}
-          </select>
+          />
 
-          <select
-            className="control-select"
+          <GlassSelect
             value={statusFilter}
-            onChange={(e) => {
-              setStatusFilter(e.target.value);
+            options={PRODUCT_STATUS_FILTER_OPTIONS}
+            onChange={(val) => {
+              setStatusFilter(val);
               setPage(1);
             }}
-          >
-            <option value="all">All Statuses</option>
-            <option value="active">Active</option>
-            <option value="draft">Draft</option>
-            <option value="out_of_stock">Out of Stock</option>
-          </select>
+          />
         </div>
 
         <button type="button" className="btn-primary" onClick={openCreateModal}>
