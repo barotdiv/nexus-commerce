@@ -1,8 +1,13 @@
 import axios from "axios"
 import { supabase } from "./supabase"
 
+const rawApiUrl = (
+    import.meta.env.VITE_API_URL || "http://localhost:5000/api"
+).replace(/\/+$/, "")
+const baseURL = rawApiUrl.endsWith("/api") ? rawApiUrl : `${rawApiUrl}/api`
+
 export const api = axios.create({
-    baseURL: import.meta.env.VITE_API_URL || "http://localhost:5000/api",
+    baseURL,
     headers: {
         "Content-Type": "application/json",
     },

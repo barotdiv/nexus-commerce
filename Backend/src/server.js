@@ -15,11 +15,24 @@ import { errorHandler, notFoundHandler } from "./middleware/errorHandler.js"
 const app = express()
 const PORT = process.env.PORT || 5000
 
+const allowedOrigins = (
+    process.env.CLIENT_URL ||
+    "http://localhost:5173,https://nexus-commerce-admin.vercel.app"
+)
+    .split(",")
+    .map((origin) => origin.trim().replace(/\/+$/, ""))
+    .filter(Boolean)
+
 // 1. Security & utility middleware
 app.use(helmet())
 app.use(
     cors({
-        origin: process.env.CLIENT_URL || "http://localhost:5173",
+        origin(origin, callback) {
+            if (!origin || allowedOrigins.includes(origin.replace(/\/+$/, ""))) {
+                return callback(null, true)
+            }
+            return callback(new Error(`CORS blocked for origin: ${origin}`))
+        },
         credentials: true,
     })
 )
