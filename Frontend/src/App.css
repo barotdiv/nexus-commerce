@@ -920,3 +920,9 @@ nav a:hover,
   background: rgba(133, 108, 255, 0.25);
   border-color: rgba(157, 139, 255, 0.35);
 }
+
+.field > .glass-select-trigger,
+.order-item-row > .glass-select-trigger {
+  width: 100%;
+  min-width: 0;
+}

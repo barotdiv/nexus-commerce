@@ -27,6 +27,15 @@ const PAYMENT_LABELS = {
   cod: "Cash on Delivery",
 };
 
+const PAYMENT_OPTIONS = Object.entries(PAYMENT_LABELS).map(([value, label]) => ({
+  value,
+  label,
+}));
+
+const CREATE_ORDER_STATUS_OPTIONS = ORDER_STATUS_OPTIONS.filter(
+  (opt) => opt.value !== "refunded"
+);
+
 export default function Orders() {
   const [orders, setOrders] = useState([]);
   const [pagination, setPagination] = useState({ page: 1, totalPages: 1, total: 0 });
@@ -373,43 +382,35 @@ export default function Orders() {
           <LoadingState message="Loading customers & products..." />
         ) : (
           <form className="auth-form" onSubmit={handleCreateOrder}>
-            <label className="field">
+            <div className="field">
               <span>Customer</span>
-              <select
-                className="control-select"
+              <GlassSelect
                 value={customerId}
-                onChange={(e) => setCustomerId(e.target.value)}
-                required
-              >
-                <option value="">Select a customer...</option>
-                {customersList.map((c) => (
-                  <option key={c._id} value={c._id}>
-                    {c.name} ({c.email})
-                  </option>
-                ))}
-              </select>
-            </label>
+                onChange={setCustomerId}
+                placeholder="Select a customer..."
+                options={customersList.map((c) => ({
+                  value: c._id,
+                  label: `${c.name} (${c.email})`,
+                }))}
+              />
+            </div>
 
             <div className="field">
               <span>Order Items</span>
               <div className="detail-stack">
                 {draftItems.map((row, index) => (
                   <div className="order-item-row" key={index}>
-                    <select
-                      className="control-select"
+                    <GlassSelect
                       value={row.productId}
-                      onChange={(e) =>
-                        updateDraftItem(index, "productId", e.target.value)
+                      onChange={(val) =>
+                        updateDraftItem(index, "productId", val)
                       }
-                      required
-                    >
-                      <option value="">Select active product...</option>
-                      {productsList.map((p) => (
-                        <option key={p._id} value={p._id}>
-                          {p.name} — {formatCurrency(p.price)} ({p.stock} left)
-                        </option>
-                      ))}
-                    </select>
+                      placeholder="Select active product..."
+                      options={productsList.map((p) => ({
+                        value: p._id,
+                        label: `${p.name} — ${formatCurrency(p.price)} (${p.stock} left)`,
+                      }))}
+                    />
 
                     <input
                       type="number"
@@ -448,33 +449,23 @@ export default function Orders() {
             </div>
 
             <div className="form-grid-2">
-              <label className="field">
+              <div className="field">
                 <span>Payment Method</span>
-                <select
-                  className="control-select"
+                <GlassSelect
                   value={paymentMethod}
-                  onChange={(e) => setPaymentMethod(e.target.value)}
-                >
-                  <option value="card">Card</option>
-                  <option value="upi">UPI</option>
-                  <option value="bank_transfer">Bank Transfer</option>
-                  <option value="cod">Cash on Delivery</option>
-                </select>
-              </label>
+                  options={PAYMENT_OPTIONS}
+                  onChange={setPaymentMethod}
+                />
+              </div>
 
-              <label className="field">
+              <div className="field">
                 <span>Initial Status</span>
-                <select
-                  className="control-select"
+                <GlassSelect
                   value={initialStatus}
-                  onChange={(e) => setInitialStatus(e.target.value)}
-                >
-                  <option value="pending">Pending</option>
-                  <option value="paid">Paid</option>
-                  <option value="shipped">Shipped</option>
-                  <option value="delivered">Delivered</option>
-                </select>
-              </label>
+                  options={CREATE_ORDER_STATUS_OPTIONS}
+                  onChange={setInitialStatus}
+                />
+              </div>
             </div>
 
             <div className="toolbar" style={{ marginBottom: 0 }}>
