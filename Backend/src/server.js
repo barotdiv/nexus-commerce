@@ -26,6 +26,14 @@ app.use(
 app.use(morgan("dev"))
 app.use(express.json())
 
+app.get("/", (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: "Nexus Commerce API is running",
+    health: "/api/health",
+  });
+});
+
 // 2. Health check route
 app.get("/api/health", (req, res) => {
     const isDbConnected = mongoose.connection.readyState === 1
