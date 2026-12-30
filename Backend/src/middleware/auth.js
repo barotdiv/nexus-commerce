@@ -22,7 +22,22 @@ export async function requireAuth(req, res, next) {
 
         const { data, error } = await supabaseAdmin.auth.getUser(token)
 
-        if (error || !data?.user) {
+        if (error) {
+            if (error.status === 0 || error.name === "AuthRetryableFetchError") {
+                console.error("Supabase auth request failed:", error.message)
+                return res.status(503).json({
+                    success: false,
+                    message: "Authentication service unavailable. Check DNS/network access to Supabase.",
+                })
+            }
+
+            return res.status(401).json({
+                success: false,
+                message: "Invalid or expired token",
+            })
+        }
+
+        if (!data?.user) {
             return res.status(401).json({
                 success: false,
                 message: "Invalid or expired token",
